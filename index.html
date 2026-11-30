@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehat Saathi – voice medicine reminder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sehat Saathi</h1>
+  <p>A phone call that reminds Ramdeen ji about his medicine, asks how he feels, and alerts his family. He only speaks.</p>
+  <p id="engine" class="note"></p>
+</header>
+
+<main>
+  <section class="phone" aria-label="Senior's phone">
+    <h2>Ramdeen ji's phone</h2>
+    <div id="screen" class="screen idle">
+      <div id="mic" class="mic" aria-hidden="true"></div>
+      <p id="state">Press the button to simulate the 8:00 AM call.</p>
+    </div>
+    <p class="label">Product says</p>
+    <p id="said" class="big">–</p>
+    <p id="saidEn" class="sub"></p>
+    <p class="label">Product heard</p>
+    <p id="heard" class="big">–</p>
+    <p id="understood" class="sub"></p>
+
+    <div class="row">
+      <button id="start" class="primary">Simulate 8:00 AM call</button>
+      <button id="reset">Reset demo</button>
+    </div>
+
+    <h3>No microphone? Answer by tapping</h3>
+    <div class="row wrap">
+      <button data-say="kha li">Kha li</button>
+      <button data-say="nahi khayi">Nahi khayi</button>
+      <button data-say="meri tabiyat theek nahi hai">Tabiyat theek nahi</button>
+      <button data-say="seene mein dard">Seene mein dard</button>
+      <button data-say="thoda sar dard">Halka sar dard</button>
+      <button data-say="theek hoon">Theek hoon</button>
+    </div>
+    <form id="typed" class="row">
+      <input id="typedText" placeholder="Type what he would say" aria-label="Type reply">
+      <button>Send</button>
+    </form>
+
+    <h3>Test scenarios</h3>
+    <div class="row wrap">
+      <button id="tSilence">Silence</button>
+      <button id="tNoise">Background noise</button>
+      <button id="tLow">Low confidence</button>
+      <button id="tMixed">Hindi + English</button>
+    </div>
+  </section>
+
+  <section class="family" aria-label="Family dashboard">
+    <h2>Family dashboard</h2>
+    <label class="check"><input type="checkbox" id="nobody"> Nobody answers alert calls (tests retries)</label>
+    <h3>Today's doses</h3>
+    <ul id="doses" class="list"><li class="empty">No doses logged yet.</li></ul>
+    <div id="alert" class="alert" hidden>
+      <h3>Emergency alert</h3>
+      <p id="alertText"></p>
+      <ul id="contacts" class="list"></ul>
+      <div id="sms"></div>
+      <button id="ack" class="primary">Got it – I'm calling him now</button>
+    </div>
+    <h3>Timeline</h3>
+    <ul id="timeline" class="list"><li class="empty">Nothing yet.</li></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
